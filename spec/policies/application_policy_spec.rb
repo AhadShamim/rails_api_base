@@ -9,14 +9,6 @@ describe ApplicationPolicy do
         expect(subject).not_to permit(user, user)
       end
     end
-
-    context 'when is an admin' do
-      let(:admin) { build(:admin_user) }
-
-      it 'permits access' do
-        expect(subject).to permit(admin, admin)
-      end
-    end
   end
 
   describe 'scope' do
