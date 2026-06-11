@@ -37,3 +37,7 @@ rerun.txt
 yarn-debug.log*
 /app/assets/builds/*
 !/app/assets/builds/.keep
+# Kubernetes Secrets and local configuration overrides
+k8s/database/secrets.yaml
+k8s/web/web-secrets.yaml
+.env.production
