@@ -1,7 +1,7 @@
 ---
 openapi: 3.0.3
 info:
-  title: rails_api_base
+  title: my_awesome_api
   version: 1.0.0
 servers: []
 paths:

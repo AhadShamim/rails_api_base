@@ -18,7 +18,7 @@ locals {
     # }
   }
   # Must be an exact match to your application name in New Relic
-  app_name             = "rails_api_base"
+  app_name             = "my_awesome_api"
   app_environments     = ["development", "staging", "production"]
   slack_channel_id     = "your-slack-channel-id"
   slack_destination_id = "your-slack-destination-id"

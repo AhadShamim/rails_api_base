@@ -898,6 +898,21 @@ __metadata:
   languageName: node
   linkType: hard
 
+"my_awesome_api@workspace:.":
+  version: 0.0.0-use.local
+  resolution: "my_awesome_api@workspace:."
+  dependencies:
+    "@activeadmin/activeadmin": "npm:3.5.1"
+    "@fortawesome/fontawesome-free": "npm:7.2.0"
+    arctic_admin: "npm:4.3.3"
+    esbuild: "npm:0.28.0"
+    jquery: "npm:4.0.0"
+    jquery-ui: "npm:1.14.2"
+    jquery-ujs: "npm:1.2.3"
+    sass: "npm:^1.99.0"
+  languageName: unknown
+  linkType: soft
+
 "negotiator@npm:^1.0.0":
   version: 1.0.0
   resolution: "negotiator@npm:1.0.0"
@@ -992,21 +1007,6 @@ __metadata:
   checksum: 10c0/9c7045a1a2928094b5b9b15336dcd2a7b1c052f674550df63cc3f36cd44028e5080448175b6f6ca32b642de81150f5e7b1a98b728f15cb069f2dd60ac2616b96
   languageName: node
   linkType: hard
-
-"rails_api_base@workspace:.":
-  version: 0.0.0-use.local
-  resolution: "rails_api_base@workspace:."
-  dependencies:
-    "@activeadmin/activeadmin": "npm:3.5.1"
-    "@fortawesome/fontawesome-free": "npm:7.2.0"
-    arctic_admin: "npm:4.3.3"
-    esbuild: "npm:0.28.0"
-    jquery: "npm:4.0.0"
-    jquery-ui: "npm:1.14.2"
-    jquery-ujs: "npm:1.2.3"
-    sass: "npm:^1.99.0"
-  languageName: unknown
-  linkType: soft
 
 "readdirp@npm:^4.0.1":
   version: 4.0.2

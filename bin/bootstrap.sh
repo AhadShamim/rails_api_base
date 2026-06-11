@@ -34,7 +34,8 @@ while getopts n:vhd-: OPT; do
       project_name="$OPTARG"
       ;;
     d|for-docker)
-      [ -n $(which docker-compose) ] || die "$OPTARG was specified but docker-compose is not installed. Please install docker-compose to run bootstrap for docker"
+      # Updated 'which' check to handle modern systems cleanly
+      command -v docker-compose >/dev/null 2>&1 || command -v docker >/dev/null 2>&1 || die "$OPTARG was specified but docker-compose is not installed."
       docker=1
       ;;
     h|help)
@@ -61,9 +62,9 @@ cp .env.sample .env
 # sed command implementation is different for GNU and macOS
 sed_i() {
   if [[ $OSTYPE == 'darwin'* ]]; then
-    sed -i '' $@
+    sed -i '' "$@"
   else
-    sed -i $@
+    sed -i "$@"
   fi
 }
 
@@ -75,8 +76,9 @@ file_types=("yml" "yaml" "erb" "rb" "json" "tf")
 
 for file_type in "${file_types[@]}"
 do
-  # Find and replace the string in files of the current type
-  find . -name "*.$file_type" -type f -exec bash -c 'sed_i "s|rails_api_base|'"$project_name"'|g" "$0"' {} \;
+  # FIX: Added -prune to completely bypass node_modules, .git, and tmp folders
+  find . \( -name "node_modules" -o -name ".git" -o -name "tmp" \) -prune -o \
+         -name "*.$file_type" -type f -exec bash -c 'sed_i "s|rails_api_base|'"$project_name"'|g" "$0"' {} \;
 done
 
 echo "Replacement completed successfully."
@@ -86,9 +88,14 @@ if [[ $docker -eq 1 ]]; then
   # Update DOCKER_ENABLED variable in .env
   sed_i "s/DOCKER_ENABLED=false/DOCKER_ENABLED=true/g" .env
 
-  # build and spin up containers
-  docker-compose up --build --detach
-fi
+  echo "Building and spinning up Docker containers..."
+  docker compose up --build --detach
 
-# install ruby gems
-bin/setup
+  # FIX: Since we are using Docker, run setup INSIDE the container to avoid local environment mismatch
+  echo "Running setup inside the Docker container..."
+  docker compose exec web bin/setup
+else
+  # If NOT using docker, run it locally
+  echo "Running setup locally..."
+  bin/setup
+fi

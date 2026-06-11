@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: web-config
+  namespace: default
+data:
+  RAILS_ENV: production
+  RAILS_LOG_LEVEL: info
+  RAILS_LOG_TO_STDOUT: "true"
+  DATABASE_HOST: db
+  DATABASE_NAME: rails_api_base_production
+  AWS_REGION: us-east-1
+  AWS_BUCKET_REGION: us-east-1  
+  S3_BUCKET_NAME: local-mock-bucket

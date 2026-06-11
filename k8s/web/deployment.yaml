@@ -1,0 +1,70 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: rails-web
+  namespace: default
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: rails-web
+  template:
+    metadata:
+      labels:
+        app: rails-web
+    spec:
+      containers:
+        - name: web
+          image: rails_api_base-web:latest
+          imagePullPolicy: Never
+          command: ["bundle", "exec", "puma", "-p", "3000"]
+          ports:
+            - containerPort: 3000
+              name: webport
+              
+          envFrom:
+            - configMapRef:
+                name: web-config
+            - secretRef:
+                name: web-secrets
+            - secretRef:
+                name: postgres-secrets
+                
+          env:
+            # 1. Force explicit loading of AWS_REGION to prevent lifecycle drops
+            - name: AWS_REGION
+              valueFrom:
+                configMapKeyRef:
+                  name: web-config
+                  key: AWS_REGION
+
+            # 2. Re-map database components directly
+            - name: K8S_DB_USER
+              valueFrom:
+                secretKeyRef:
+                  name: postgres-secrets
+                  key: POSTGRES_USER
+            - name: K8S_DB_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: postgres-secrets
+                  key: POSTGRES_PASSWORD
+
+            # 3. Construct the connection string cleanly using the local explicit context
+            - name: DATABASE_URL
+              value: postgresql://$(K8S_DB_USER):$(K8S_DB_PASSWORD)@$(DATABASE_HOST):5432/$(DATABASE_NAME)
+          
+          readinessProbe:
+            httpGet:
+              path: /api/v1/status
+              port: 3000
+            initialDelaySeconds: 15
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /api/v1/status
+              port: 3000
+            initialDelaySeconds: 20
+            periodSeconds: 20

@@ -2,18 +2,28 @@ services:
   web:
     build:
       context: .
-      dockerfile: Dockerfile.dev
+      dockerfile: Dockerfile
     ports:
       - 3000:3000
+    command: env AWS_REGION=us-east-1 AWS_ACCESS_KEY_ID=mock_id AWS_SECRET_ACCESS_KEY=mock_secret bundle exec puma -C config/puma.rb  
     environment:
       POSTGRES_USER: postgres
       POSTGRES_HOST: db
       BINDING: 0.0.0.0
+      SECRET_KEY_BASE: test_secret_key_base_for_local_k8s_practice
+      AWS_BUCKET_REGION: us-east-1                  # <--- ADD THIS LINE
+      S3_BUCKET_NAME: local-mock-bucket 
+      AWS_ACCESS_KEY_ID: mock_key_id        # <--- ADD THIS LINE
+      AWS_SECRET_ACCESS_KEY: mock_secret     # <--- ADD THIS LINE
+      # Fallback configurations to override internal local initializers
+      AWS_DEFAULT_REGION: us-east-1
+      AMAZON_REGION: us-east-1
     tty: true
     stdin_open: true
     volumes:
       - .:/src/app
       - node_modules:/src/app/node_modules
+      - /src/app/vendor/bundle
     depends_on:
       - db
     links:

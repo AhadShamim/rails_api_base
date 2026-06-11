@@ -1,5 +1,5 @@
 {
-  "name": "rails_api_base",
+  "name": "my_awesome_api",
   "private": true,
   "engines": {
     "node": "^22.0.0",
